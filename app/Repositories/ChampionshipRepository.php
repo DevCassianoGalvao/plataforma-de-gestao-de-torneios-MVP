@@ -99,6 +99,11 @@ final class ChampionshipRepository
         $statement->execute([$status, date('Y-m-d H:i:s'), $id]);
     }
 
+    public function updatePortalPages(int $id, int $newsEnabled, int $transfersEnabled): void
+    {
+        $this->pdo->prepare('UPDATE championships SET portal_news_enabled = ?, portal_transfers_enabled = ?, updated_at = ? WHERE id = ?')->execute([$newsEnabled ? 1 : 0, $transfersEnabled ? 1 : 0, date('Y-m-d H:i:s'), $id]);
+    }
+
     public function archive(int $id, string $previousStatus): void
     {
         $now = date('Y-m-d H:i:s');

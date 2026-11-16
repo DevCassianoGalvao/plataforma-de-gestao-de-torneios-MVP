@@ -52,6 +52,7 @@ final class ChampionshipController extends Controller
         if ($errors) return $this->errorPage('Novo campeonato', 'admin/championships/form', ['record' => $data, 'seasons' => $this->seasons->list(), 'categories' => $this->categories->list(), 'errors' => $errors], 422);
         try {
             $id = $this->championships->create($data, (int) $guard['id']);
+            $this->championships->updatePortalPages($id, (int) $data['portal_news_enabled'], (int) $data['portal_transfers_enabled']);
             $this->regulations->createInitialDraft($id, (int) $guard['id'], $request);
             $this->audit->record('championships.created', (int) $guard['id'], 'championship', $id, [], $request);
         } catch (\PDOException) {
@@ -179,6 +180,7 @@ final class ChampionshipController extends Controller
         }
         try {
             $this->championships->updateGeneral((int) $championship['id'], $data);
+            $this->championships->updatePortalPages((int) $championship['id'], (int) $data['portal_news_enabled'], (int) $data['portal_transfers_enabled']);
             $this->audit->record('championships.updated', (int) $guard['id'], 'championship', (int) $championship['id'], [], $request);
         } catch (\PDOException $exception) {
             $isDuplicate = $exception->getCode() === '23000' || str_contains(strtolower($exception->getMessage()), 'duplicate');
@@ -407,14 +409,14 @@ final class ChampionshipController extends Controller
 
     private function blank(): array
     {
-        return ['name' => '', 'short_name' => '', 'slug' => '', 'description' => '', 'season_id' => '', 'category_id' => '', 'requires_guardian' => 0, 'allow_underage_athletes' => 0, 'starts_at' => '', 'ends_at' => '', 'registration_starts_at' => '', 'registration_ends_at' => '', 'visibility' => 'private', 'default_theme' => 'dark', 'primary_color' => '#123C32', 'secondary_color' => '#245C4A', 'accent_color' => '#D9A441'];
+        return ['name' => '', 'short_name' => '', 'slug' => '', 'description' => '', 'season_id' => '', 'category_id' => '', 'requires_guardian' => 0, 'allow_underage_athletes' => 0, 'starts_at' => '', 'ends_at' => '', 'registration_starts_at' => '', 'registration_ends_at' => '', 'visibility' => 'private', 'portal_news_enabled' => 1, 'portal_transfers_enabled' => 1, 'default_theme' => 'dark', 'primary_color' => '#123C32', 'secondary_color' => '#245C4A', 'accent_color' => '#D9A441'];
     }
 
     private function generalData(Request $request): array
     {
         $allowUnderage = !empty($request->body['allow_underage_athletes']) ? 1 : 0;
         $requiresGuardian = (!empty($request->body['requires_guardian']) || $allowUnderage === 1) ? 1 : 0;
-        return ['name' => trim((string) ($request->body['name'] ?? '')), 'short_name' => trim((string) ($request->body['short_name'] ?? '')), 'slug' => Slugger::make((string) ($request->body['slug'] ?? $request->body['name'] ?? '')), 'description' => trim((string) ($request->body['description'] ?? '')), 'season_id' => (int) ($request->body['season_id'] ?? 0), 'category_id' => (int) ($request->body['category_id'] ?? 0), 'requires_guardian' => $requiresGuardian, 'allow_underage_athletes' => $allowUnderage, 'starts_at' => $request->body['starts_at'] ?? null, 'ends_at' => $request->body['ends_at'] ?? null, 'registration_starts_at' => $request->body['registration_starts_at'] ?? null, 'registration_ends_at' => $request->body['registration_ends_at'] ?? null, 'status' => 'draft', 'visibility' => (string) ($request->body['visibility'] ?? 'private'), 'default_theme' => 'dark', 'primary_color' => (string) ($request->body['primary_color'] ?? '#123C32'), 'secondary_color' => (string) ($request->body['secondary_color'] ?? '#245C4A'), 'accent_color' => (string) ($request->body['accent_color'] ?? '#D9A441')];
+        return ['name' => trim((string) ($request->body['name'] ?? '')), 'short_name' => trim((string) ($request->body['short_name'] ?? '')), 'slug' => Slugger::make((string) ($request->body['slug'] ?? $request->body['name'] ?? '')), 'description' => trim((string) ($request->body['description'] ?? '')), 'season_id' => (int) ($request->body['season_id'] ?? 0), 'category_id' => (int) ($request->body['category_id'] ?? 0), 'requires_guardian' => $requiresGuardian, 'allow_underage_athletes' => $allowUnderage, 'starts_at' => $request->body['starts_at'] ?? null, 'ends_at' => $request->body['ends_at'] ?? null, 'registration_starts_at' => $request->body['registration_starts_at'] ?? null, 'registration_ends_at' => $request->body['registration_ends_at'] ?? null, 'status' => 'draft', 'visibility' => (string) ($request->body['visibility'] ?? 'private'), 'default_theme' => 'dark', 'primary_color' => (string) ($request->body['primary_color'] ?? '#123C32'), 'secondary_color' => (string) ($request->body['secondary_color'] ?? '#245C4A'), 'accent_color' => (string) ($request->body['accent_color'] ?? '#D9A441'), 'portal_news_enabled' => !empty($request->body['portal_news_enabled']) ? 1 : 0, 'portal_transfers_enabled' => !empty($request->body['portal_transfers_enabled']) ? 1 : 0];
     }
 
     private function validateGeneral(array $data): array

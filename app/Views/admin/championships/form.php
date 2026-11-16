@@ -22,6 +22,7 @@
         <label>Início das inscrições <input type="date" name="registration_starts_at" value="<?= App\Core\View::e($record['registration_starts_at'] ?? '') ?>"></label>
         <label>Fim das inscrições <input type="date" name="registration_ends_at" value="<?= App\Core\View::e($record['registration_ends_at'] ?? '') ?>"></label>
         <label>Visibilidade <select name="visibility"><option value="private" <?= ($record['visibility'] ?? '') === 'private' ? 'selected' : '' ?>>Privado</option><option value="public" <?= ($record['visibility'] ?? '') === 'public' ? 'selected' : '' ?>>Público</option></select></label>
+        <fieldset class="full-width"><legend>Páginas opcionais do portal público</legend><p class="muted">Desmarcadas, as páginas somem do menu, da página inicial e do endereço direto. Os dados continuam guardados no sistema.</p><label class="check"><input type="checkbox" name="portal_news_enabled" value="1" <?= !array_key_exists('portal_news_enabled', $record) || !empty($record['portal_news_enabled']) ? 'checked' : '' ?>> Mostrar <strong>Notícias</strong></label><label class="check"><input type="checkbox" name="portal_transfers_enabled" value="1" <?= !array_key_exists('portal_transfers_enabled', $record) || !empty($record['portal_transfers_enabled']) ? 'checked' : '' ?>> Mostrar <strong>Vai e Vem</strong></label></fieldset>
         <button type="submit">Salvar informações</button>
     </form>
 </section>

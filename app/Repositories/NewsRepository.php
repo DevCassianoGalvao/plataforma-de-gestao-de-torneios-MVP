@@ -90,7 +90,7 @@ final class NewsRepository
 
     public function publicChampionship(string $slug): ?array
     {
-        $statement = $this->pdo->prepare('SELECT c.*, s.name AS season_name, cat.name AS category_name FROM championships c INNER JOIN seasons s ON s.id = c.season_id INNER JOIN categories cat ON cat.id = c.category_id WHERE c.slug = ? AND c.visibility = \'public\' AND c.status <> \'draft\' AND c.deleted_at IS NULL AND c.archived_at IS NULL LIMIT 1');
+        $statement = $this->pdo->prepare('SELECT c.*, s.name AS season_name, cat.name AS category_name FROM championships c INNER JOIN seasons s ON s.id = c.season_id INNER JOIN categories cat ON cat.id = c.category_id WHERE c.slug = ? AND c.visibility = \'public\' AND c.status <> \'draft\' AND c.deleted_at IS NULL AND c.archived_at IS NULL AND c.portal_news_enabled = 1 LIMIT 1');
         $statement->execute([$slug]);
         return $statement->fetch() ?: null;
     }
@@ -114,7 +114,7 @@ final class NewsRepository
 
     public function publicFind(string $championshipSlug, string $newsSlug): ?array
     {
-        $statement = $this->pdo->prepare('SELECT n.*, c.name AS championship_name, c.slug AS championship_slug, u.name AS author_name FROM news_articles n INNER JOIN championships c ON c.id = n.championship_id AND c.archived_at IS NULL INNER JOIN users u ON u.id = n.author_id WHERE c.slug = ? AND c.visibility = \'public\' AND c.status <> \'draft\' AND c.deleted_at IS NULL AND c.archived_at IS NULL AND n.slug = ? AND n.status IN (\'published\', \'scheduled\') AND n.published_at IS NOT NULL AND n.published_at <= ? AND n.deleted_at IS NULL LIMIT 1');
+        $statement = $this->pdo->prepare('SELECT n.*, c.name AS championship_name, c.slug AS championship_slug, u.name AS author_name FROM news_articles n INNER JOIN championships c ON c.id = n.championship_id AND c.archived_at IS NULL INNER JOIN users u ON u.id = n.author_id WHERE c.slug = ? AND c.visibility = \'public\' AND c.status <> \'draft\' AND c.deleted_at IS NULL AND c.archived_at IS NULL AND c.portal_news_enabled = 1 AND n.slug = ? AND n.status IN (\'published\', \'scheduled\') AND n.published_at IS NOT NULL AND n.published_at <= ? AND n.deleted_at IS NULL LIMIT 1');
         $statement->execute([$championshipSlug, $newsSlug, date('Y-m-d H:i:s')]);
         return $statement->fetch() ?: null;
     }
