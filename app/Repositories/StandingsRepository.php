@@ -214,7 +214,10 @@ final class StandingsRepository
         $fixture = hash('sha256', implode(':', ['knockout', $phase['id'], $roundNumber, $home, $away]));
         $match = $this->pdo->prepare("INSERT INTO matches (championship_id, phase_id, group_id, round_id, home_team_id, away_team_id, fixture_key, leg_number, match_order, status, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, 'scheduled', ?, ?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)");
         $match->execute([$phase['championship_id'], $phase['id'], $groupId, $roundId, $home, $away, $fixture, $roundNumber, $userId, $now, $now]);
-        return (int) ($this->pdo->lastInsertId() ?: $this->matchIdByFixture($fixture));
+        $matchId = (int) ($this->pdo->lastInsertId() ?: $this->matchIdByFixture($fixture));
+        // O portal so mostra confronto do mata-mata cuja partida esta publicada.
+        $this->pdo->prepare("INSERT IGNORE INTO match_publications (match_id, status, published_at, published_by, created_at, updated_at) VALUES (?, 'published', ?, ?, ?, ?)")->execute([$matchId, $now, $userId, $now, $now]);
+        return $matchId;
     }
 
     public function attachTieMatch(int $tieId, int $matchId): void
