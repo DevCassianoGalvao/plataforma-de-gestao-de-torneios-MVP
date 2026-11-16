@@ -1,0 +1,55 @@
+{
+    "championship": "Copa Brasil de Talentos 2026",
+    "matches": [
+        {
+            "home": "Mury FC",
+            "away": "Bragantino FC",
+            "score": [1, 2],
+            "events": [
+                {"type": "goal", "team": "Mury FC", "athlete": "Cristiano Junior Azevedo Da Silva"},
+                {"type": "yellow", "team": "Mury FC", "athlete": "Glauber Santos Vitoriano"},
+                {"type": "yellow", "team": "Mury FC", "athlete": "Ivens Raphael da Silva Martins"},
+                {"type": "yellow", "team": "Mury FC", "athlete": "Lucas Moraes dias"},
+                {"type": "goal", "team": "Bragantino FC", "athlete": "Erik Soares silva"},
+                {"type": "goal", "team": "Bragantino FC", "athlete": "Pedro De Sá terra Torres"},
+                {"type": "yellow", "team": "Bragantino FC", "athlete": "Wanderson da Silva Conceição"}
+            ]
+        },
+        {
+            "home": "Boa Esperança FC",
+            "away": "Lumiar FC",
+            "score": [0, 4],
+            "events": [
+                {"type": "yellow", "team": "Boa Esperança FC", "athlete": "Ederson eller"},
+                {"type": "yellow", "team": "Boa Esperança FC", "athlete": "Leonardo Afonso Seixas dos santos"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Douglas da Cunha Bastos"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Fernando Dias Spitz"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Igor Nolasco Ouverney Nogueira"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Rudayan da Silva Guimarães"},
+                {"type": "yellow", "team": "Lumiar FC", "athlete": "Thiago Baptista Grassini"}
+            ]
+        },
+        {
+            "home": "Retiro Saudoso FC",
+            "away": "Sana FC",
+            "score": [0, 6],
+            "events": [
+                {"type": "yellow", "team": "Retiro Saudoso FC", "athlete": "Bruno Thuller"},
+                {"type": "goal", "team": "Sana FC", "athlete": "Adilson da Silva Coelho"},
+                {"type": "goal", "team": "Sana FC", "athlete": "Adilson da Silva Coelho"},
+                {"type": "goal", "team": "Sana FC", "athlete": "Diego da Silva Pereira"},
+                {"type": "goal", "team": "Sana FC", "athlete": "Jonas Viana Belinger"},
+                {"type": "goal", "team": "Sana FC", "athlete": "Neemias Boy Bohrer"},
+                {"type": "goal", "team": "Sana FC", "athlete": "Paulo Rafael Dias Ouverney"}
+            ]
+        },
+        {
+            "home": "Rio Bonito FC",
+            "away": "Ousadia e Alegria FC",
+            "score": [0, 3],
+            "events": [],
+            "wo": "Vitória por W.O. do Ousadia e Alegria: Rio Bonito não compareceu.",
+            "notes": "Vitória por W.O. do Ousadia e Alegria FC: o Rio Bonito FC não compareceu à partida."
+        }
+    ]
+}
