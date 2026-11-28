@@ -1,0 +1,47 @@
+{
+    "championship": "Copa Brasil de Talentos 2026",
+    "matches": [
+        {
+            "home": "Bragantino FC",
+            "away": "Viguinha FC",
+            "score": [2, 0],
+            "events": [
+                {"type": "goal", "team": "Bragantino FC", "athlete": "Luiz Eduardo Pereira da Silva"},
+                {"type": "goal", "team": "Bragantino FC", "athlete": "Luiz Eduardo Pereira da Silva"},
+                {"type": "yellow", "team": "Bragantino FC", "athlete": "Wanderson da Silva Conceição"},
+                {"type": "yellow", "team": "Viguinha FC", "athlete": "João Batista Alves da Silva"},
+                {"type": "yellow", "team": "Viguinha FC", "athlete": "Pedro Kher da Silva"}
+            ]
+        },
+        {
+            "home": "Ousadia e Alegria FC",
+            "away": "Santiago FC",
+            "score": [2, 0],
+            "events": [
+                {"type": "goal", "team": "Ousadia e Alegria FC", "athlete": "André de Oliveira da silva"},
+                {"type": "goal", "team": "Ousadia e Alegria FC", "athlete": "André de Oliveira da silva"}
+            ]
+        },
+        {
+            "home": "Sana FC",
+            "away": "Boa Esperança FC",
+            "score": [0, 1],
+            "events": [
+                {"type": "goal", "team": "Boa Esperança FC", "athlete": "Higor de Aguiar heiderich"}
+            ],
+            "notes": "Placar não foi preenchido na súmula; 0 x 1 confirmado pelo operador."
+        },
+        {
+            "home": "Lumiar FC",
+            "away": "Mury FC",
+            "score": [3, 1],
+            "events": [
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Douglas da Cunha Bastos"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Thiago Baptista Grassini"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Vinicius Jandre Alberto"},
+                {"type": "red", "team": "Lumiar FC", "athlete": "Murillo Souza Barroso"},
+                {"type": "goal", "team": "Mury FC", "athlete": "joao pedro ribeiro pacheco"}
+            ]
+        }
+    ]
+}
