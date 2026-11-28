@@ -223,6 +223,8 @@ final class StandingsRepository
     public function attachTieMatch(int $tieId, int $matchId): void
     {
         $this->pdo->prepare("UPDATE knockout_ties SET match_id = ?, status = 'scheduled', updated_at = ? WHERE id = ? AND match_id IS NULL")->execute([$matchId, date('Y-m-d H:i:s'), $tieId]);
+        // No portal o mata-mata aparece pela fase ("Semifinal"), nao por "Nª rodada".
+        $this->pdo->prepare("UPDATE competition_rounds r INNER JOIN matches m ON m.round_id = r.id INNER JOIN knockout_ties kt ON kt.match_id = m.id INNER JOIN knockout_rounds kr ON kr.id = kt.knockout_round_id SET r.round_label = CASE kr.stage WHEN 'quarterfinals' THEN 'Quartas de final' WHEN 'semifinals' THEN 'Semifinal' WHEN 'final' THEN 'Final' ELSE r.round_label END, r.updated_at = ? WHERE m.id = ?")->execute([date('Y-m-d H:i:s'), $matchId]);
     }
 
     public function updateTieDecision(int $tieId, int $winner, int $loser, string $decidedBy): void
