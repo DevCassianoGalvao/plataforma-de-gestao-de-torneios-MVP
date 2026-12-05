@@ -1,0 +1,14 @@
+{
+    "championship": "Copa Brasil de Talentos 2026",
+    "matches": [
+        {
+            "home": "Boa Esperança FC",
+            "away": "Bragantino FC",
+            "score": [0, 0],
+            "events": [
+                {"type": "penalty_scored", "team": "Boa Esperança FC", "athlete": null}
+            ],
+            "notes": "Empate em 0 x 0 no tempo normal. Boa Esperança FC venceu nos pênaltis e se classificou para a final. O placar das cobranças não foi informado; foi lançado 1 x 0 apenas para registrar o vencedor."
+        }
+    ]
+}
