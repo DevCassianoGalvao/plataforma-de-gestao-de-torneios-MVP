@@ -1,0 +1,21 @@
+{
+    "championship": "Copa Brasil de Talentos 2026",
+    "matches": [
+        {
+            "home": "Lumiar FC",
+            "away": "Ousadia e Alegria FC",
+            "score": [3, 1],
+            "events": [
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Evandro José Tardin"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Evandro José Tardin"},
+                {"type": "goal", "team": "Lumiar FC", "athlete": "Rodrigo Nogueira Tardin"},
+                {"type": "goal", "team": "Ousadia e Alegria FC", "athlete": null},
+                {"type": "yellow", "team": "Ousadia e Alegria FC", "athlete": "Alex Mota Carvalho"},
+                {"type": "yellow", "team": "Ousadia e Alegria FC", "athlete": "Jhonny Eggerton Gonzaga"},
+                {"type": "red", "team": "Ousadia e Alegria FC", "athlete": "Edson da Silva"},
+                {"type": "yellow", "team": "Ousadia e Alegria FC", "athlete": "André de Oliveira da silva"},
+                {"type": "second_yellow", "team": "Ousadia e Alegria FC", "athlete": "André de Oliveira da silva"}
+            ]
+        }
+    ]
+}

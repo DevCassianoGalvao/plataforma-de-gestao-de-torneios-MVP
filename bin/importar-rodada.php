@@ -83,12 +83,13 @@ foreach ($data['matches'] as $i => $spec) {
     foreach ($spec['events'] as $event) {
         $teamId = $teamIds[$event['team']] ?? null;
         if (!$teamId) { $errors[] = "{$label}: time '{$event['team']}' nao e desta partida."; continue; }
-        if (!in_array($event['type'], ['goal', 'own_goal', 'yellow', 'second_yellow', 'red'], true)) { $errors[] = "{$label}: tipo '{$event['type']}' nao suportado."; continue; }
+        if (!in_array($event['type'], ['goal', 'own_goal', 'yellow', 'second_yellow', 'red', 'penalty_scored', 'penalty_missed'], true)) { $errors[] = "{$label}: tipo '{$event['type']}' nao suportado."; continue; }
         // Gol contra: "team" e o time BENEFICIADO; o autor (opcional) e jogador do time adversario.
         $isGoal = in_array($event['type'], ['goal', 'own_goal'], true);
         if (($event['athlete'] ?? null) === null) {
-            if (!$isGoal) { $errors[] = "{$label}: cartao sem jogador nao e permitido."; continue; }
-            $goals[$event['team']] = ($goals[$event['team']] ?? 0) + 1;
+            $isPenalty = in_array($event['type'], ['penalty_scored', 'penalty_missed'], true);
+            if (!$isGoal && !$isPenalty) { $errors[] = "{$label}: cartao sem jogador nao e permitido."; continue; }
+            if ($isGoal) $goals[$event['team']] = ($goals[$event['team']] ?? 0) + 1;
             $events[] = ['type' => $event['type'], 'team_id' => $teamId, 'team' => $event['team'], 'athlete_id' => null, 'athlete' => 'Autor nao informado'];
             continue;
         }
@@ -124,7 +125,7 @@ foreach ($data['matches'] as $i => $spec) {
     $plan[] = ['label' => $label, 'match_id' => (int) $match['id'], 'system' => $match['home_name'] . ' (mandante) x ' . $match['away_name'], 'score' => $spec['score'], 'events' => $events, 'wo' => $wo, 'wo_home' => (int) ($teamIds[$spec['home']] === (int) $match['home_team_id'] ? $spec['score'][0] : $spec['score'][1]), 'wo_away' => (int) ($teamIds[$spec['home']] === (int) $match['home_team_id'] ? $spec['score'][1] : $spec['score'][0]), 'notes' => trim((string) ($spec['notes'] ?? ''))];
 }
 
-$names = ['goal' => 'GOL', 'own_goal' => 'GOL CONTRA', 'yellow' => 'AMARELO', 'second_yellow' => '2o AMARELO', 'red' => 'VERMELHO'];
+$names = ['goal' => 'GOL', 'own_goal' => 'GOL CONTRA', 'yellow' => 'AMARELO', 'second_yellow' => '2o AMARELO', 'red' => 'VERMELHO', 'penalty_scored' => 'PENALTI CONVERTIDO', 'penalty_missed' => 'PENALTI PERDIDO'];
 echo ($apply ? "=== APLICANDO ===\n" : "=== SIMULACAO (nada sera gravado) ===\n");
 echo "Campeonato: {$champs[0]['name']} (#{$championshipId}) | Usuario: {$user['name']}\n\n";
 foreach ($plan as $p) {
@@ -159,7 +160,7 @@ foreach ($plan as $p) {
     try {
         $operation = $operations->ensure($matchId, $userId);
         foreach ($p['events'] as $e) {
-            $operations->createEvent(['match_id' => $matchId, 'team_id' => $e['team_id'], 'person_type' => 'athlete', 'athlete_id' => $e['athlete_id'], 'related_athlete_id' => null, 'event_type' => $e['type'], 'period' => 'regular', 'minute' => null, 'notes' => 'Importado da sumula manuscrita.', 'created_by' => $userId]);
+            $operations->createEvent(['match_id' => $matchId, 'team_id' => $e['team_id'], 'person_type' => 'athlete', 'athlete_id' => $e['athlete_id'], 'related_athlete_id' => null, 'event_type' => $e['type'], 'period' => in_array($e['type'], ['penalty_scored', 'penalty_missed'], true) ? 'penalties' : 'regular', 'minute' => null, 'notes' => 'Importado da sumula manuscrita.', 'created_by' => $userId]);
         }
         if ($p['notes'] !== '') $operations->saveNotes($matchId, $p['notes'], $userId);
         if ($p['wo'] !== '') $operations->setAdministrativeResult((int) $operation['id'], $p['wo_home'], $p['wo_away'], $p['wo'], $userId);
